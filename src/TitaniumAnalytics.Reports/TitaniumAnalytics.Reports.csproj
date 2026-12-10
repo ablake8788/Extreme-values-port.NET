@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Word / Excel reports (written as Office Open XML directly, with native, editable charts). No NuGet packages. -->
+  <ItemGroup>
+    <ProjectReference Include="..\TitaniumAnalytics.Core\TitaniumAnalytics.Core.csproj" />
+    <ProjectReference Include="..\TitaniumAnalytics.AI\TitaniumAnalytics.AI.csproj" />
+  </ItemGroup>
+</Project>

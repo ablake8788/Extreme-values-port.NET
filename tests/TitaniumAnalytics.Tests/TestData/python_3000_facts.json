@@ -1,0 +1,271 @@
+{
+ "location": "AHU 1",
+ "units": "\u00b0F",
+ "source_name": "x",
+ "period_start": "2025-10-20 11:44",
+ "period_end": "2025-11-20 18:04",
+ "readings": 2999,
+ "interval_minutes": 15.0,
+ "readings_per_day": 96,
+ "day_night_counts": {},
+ "value_min": 70.53,
+ "value_max": 90.0,
+ "value_mean": 73.01,
+ "settings_in_file": {
+  "window": null,
+  "window_hours": null,
+  "k_e": 2.0
+ },
+ "sensor_step": 0.0,
+ "daily_cycle": {
+  "hourly": [
+   {
+    "hour": 0,
+    "typical": 73.0
+   },
+   {
+    "hour": 1,
+    "typical": 72.85
+   },
+   {
+    "hour": 2,
+    "typical": 73.02
+   },
+   {
+    "hour": 3,
+    "typical": 73.08
+   },
+   {
+    "hour": 4,
+    "typical": 72.93
+   },
+   {
+    "hour": 5,
+    "typical": 72.9
+   },
+   {
+    "hour": 6,
+    "typical": 72.86
+   },
+   {
+    "hour": 7,
+    "typical": 72.95
+   },
+   {
+    "hour": 8,
+    "typical": 73.11
+   },
+   {
+    "hour": 9,
+    "typical": 73.2
+   },
+   {
+    "hour": 10,
+    "typical": 73.07
+   },
+   {
+    "hour": 11,
+    "typical": 73.02
+   },
+   {
+    "hour": 12,
+    "typical": 73.03
+   },
+   {
+    "hour": 13,
+    "typical": 73.17
+   },
+   {
+    "hour": 14,
+    "typical": 73.04
+   },
+   {
+    "hour": 15,
+    "typical": 72.97
+   },
+   {
+    "hour": 16,
+    "typical": 72.96
+   },
+   {
+    "hour": 17,
+    "typical": 73.05
+   },
+   {
+    "hour": 18,
+    "typical": 73.08
+   },
+   {
+    "hour": 19,
+    "typical": 72.97
+   },
+   {
+    "hour": 20,
+    "typical": 72.9
+   },
+   {
+    "hour": 21,
+    "typical": 72.91
+   },
+   {
+    "hour": 22,
+    "typical": 72.78
+   },
+   {
+    "hour": 23,
+    "typical": 72.92
+   }
+  ],
+  "blocks": [
+   {
+    "hours": "00:00-03:59",
+    "typical_min": 72.85,
+    "typical_max": 73.08
+   },
+   {
+    "hours": "04:00-07:59",
+    "typical_min": 72.86,
+    "typical_max": 72.95
+   },
+   {
+    "hours": "08:00-11:59",
+    "typical_min": 73.02,
+    "typical_max": 73.2
+   },
+   {
+    "hours": "12:00-15:59",
+    "typical_min": 72.97,
+    "typical_max": 73.17
+   },
+   {
+    "hours": "16:00-19:59",
+    "typical_min": 72.96,
+    "typical_max": 73.08
+   },
+   {
+    "hours": "20:00-23:59",
+    "typical_min": 72.78,
+    "typical_max": 72.92
+   }
+  ],
+  "daily_range_typical": 0.42,
+  "daily_swing_min": 1.77,
+  "daily_swing_max": 18.49,
+  "transition_hours": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23
+  ]
+ },
+ "deviation_threshold": 6.19,
+ "outside_temperature": null,
+ "data_gaps": [
+  {
+   "start": "2025-11-05 01:24",
+   "end": "2025-11-05 03:39",
+   "minutes": 135.0,
+   "duration": "2 h 15 min",
+   "missing_readings": 8
+  }
+ ],
+ "abnormalities": [],
+ "minor_observations": [],
+ "engine_flags": {
+  "states": {
+   "Normal": 2250,
+   "Extreme triggered": 200,
+   "Persistence ends": 200,
+   "Persistent": 176,
+   "Extreme/elevated": 111,
+   "Confirmed/Materialized Shift": 62
+  },
+  "extreme_readings": 236,
+  "non_normal_readings": 749,
+  "non_normal_share_pct": 25.0,
+  "events": 184,
+  "extreme_in_transition_hours": 222,
+  "extreme_in_transition_pct": 94.0,
+  "extreme_with_tiny_variability": 0,
+  "abnormal_change_readings": 96,
+  "material_change_readings": 32
+ },
+ "window_comparison": [
+  {
+   "window": 20,
+   "hours": 5.0,
+   "extreme_readings": 236,
+   "non_normal_readings": 749,
+   "events": 183
+  },
+  {
+   "window": 96,
+   "hours": 24.0,
+   "extreme_readings": 680,
+   "non_normal_readings": 1849,
+   "events": 29
+  }
+ ],
+ "changes": {
+  "typical_fastest_drop": -0.67,
+  "typical_fastest_rise": 0.64,
+  "largest_steps": [
+   {
+    "time": "2025-10-29 21:00",
+    "change": -18.3,
+    "hour": 21
+   },
+   {
+    "time": "2025-10-29 20:45",
+    "change": 18.14,
+    "hour": 20
+   },
+   {
+    "time": "2025-11-04 07:24",
+    "change": -1.06,
+    "hour": 7
+   }
+  ],
+  "gap_spanning_steps": [
+   {
+    "time": "2025-11-05 03:39",
+    "change": 0.08
+   }
+  ],
+  "abnormal_change_top_hours": [
+   7,
+   16,
+   4
+  ],
+  "abnormal_change_in_transition_pct": 95.0,
+  "abnormal_change_day": null,
+  "abnormal_change_night": null
+ },
+ "volatility": {
+  "daily_step_std_min": 0.23,
+  "daily_step_std_max": 2.66,
+  "first_half_step_std": 0.45,
+  "second_half_step_std": 0.28,
+  "typical_reversals_per_100": 65.4,
+  "unstable_days": []
+ }
+}

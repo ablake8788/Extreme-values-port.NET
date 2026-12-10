@@ -1,0 +1,18 @@
+bin/
+obj/
+.vs/
+*.user
+publish/
+node_modules/
+.angular/
+src/TitaniumAnalytics.Web/wwwroot/ui/
+uploads/
+results/
+converted/
+logs/
+config.local.ini
+*.meta.json
+
+# any copy of the local settings (passwords, API keys)
+config.local*.ini
+*.code-workspace.user

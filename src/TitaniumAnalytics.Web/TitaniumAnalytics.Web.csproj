@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <!-- ASP.NET Core API + web pages. Same /api routes and JSON as the Python (Flask) app, so the
+       original page (/classic) and the Angular app (/) both work against it. -->
+  <PropertyGroup>
+    <RootNamespace>TitaniumAnalytics.Web</RootNamespace>
+    <UserSecretsId>titanium-analytics-extreme-lab</UserSecretsId>
+    <SpaRoot>..\titanium-analytics-ui\</SpaRoot>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(OfflineBuild)' == 'true'">
+    <DefineConstants>$(DefineConstants);OFFLINE_BUILD</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\TitaniumAnalytics.Core\TitaniumAnalytics.Core.csproj" />
+    <ProjectReference Include="..\TitaniumAnalytics.AI\TitaniumAnalytics.AI.csproj" />
+    <ProjectReference Include="..\TitaniumAnalytics.Data\TitaniumAnalytics.Data.csproj" />
+    <ProjectReference Include="..\TitaniumAnalytics.Reports\TitaniumAnalytics.Reports.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="TitaniumAnalytics.Tests" />
+    <Content Update="wwwroot\**" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="Templates\**" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="..\..\config.ini" Link="config.ini" CopyToOutputDirectory="PreserveNewest" Condition="Exists('..\..\config.ini')" />
+  </ItemGroup>
+  <!-- dotnet publish also builds the Angular app into wwwroot\ui (needs Node.js 22 or newer). -->
+  <Target Name="PublishAngular" AfterTargets="ComputeFilesToPublish" Condition="'$(SkipAngular)' != 'true' And Exists('$(SpaRoot)package.json')">
+    <Exec WorkingDirectory="$(SpaRoot)" Command="npm ci" />
+    <Exec WorkingDirectory="$(SpaRoot)" Command="npm run build -- --configuration production" />
+    <ItemGroup>
+      <UiFiles Include="wwwroot\ui\**" />
+      <ResolvedFileToPublish Include="@(UiFiles->'%(FullPath)')" Exclude="@(ResolvedFileToPublish)">
+        <RelativePath>%(UiFiles.Identity)</RelativePath>
+        <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+      </ResolvedFileToPublish>
+    </ItemGroup>
+  </Target>
+</Project>

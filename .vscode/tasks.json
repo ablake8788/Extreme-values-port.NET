@@ -1,0 +1,20 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    { "label": "build: .NET", "command": "dotnet", "type": "process", "args": ["build", "${workspaceFolder}/src/TitaniumAnalytics.Web/TitaniumAnalytics.Web.csproj"], "problemMatcher": "$msCompile", "group": { "kind": "build", "isDefault": true } },
+    { "label": "test: .NET", "command": "dotnet", "type": "process", "args": ["test", "${workspaceFolder}/tests/TitaniumAnalytics.Tests/TitaniumAnalytics.Tests.csproj"], "problemMatcher": "$msCompile", "group": "test" },
+    { "label": "parity: engine vs Python", "command": "dotnet", "type": "process", "args": ["run", "--project", "${workspaceFolder}/tools/ParityCheck", "--", "${workspaceFolder}/tools/reference", "${input:pythonApp}"], "problemMatcher": [] },
+    { "label": "angular: install", "type": "shell", "command": "npm ci", "options": { "cwd": "${workspaceFolder}/src/titanium-analytics-ui" }, "problemMatcher": [] },
+    { "label": "angular: build", "type": "shell", "command": "npm run build", "options": { "cwd": "${workspaceFolder}/src/titanium-analytics-ui" }, "problemMatcher": [], "group": "build" },
+    { "label": "angular: test", "type": "shell", "command": "npm run test:ci", "options": { "cwd": "${workspaceFolder}/src/titanium-analytics-ui" }, "problemMatcher": [], "group": "test" },
+    {
+      "label": "angular: serve", "type": "shell", "command": "npm run serve", "isBackground": true,
+      "options": { "cwd": "${workspaceFolder}/src/titanium-analytics-ui" },
+      "problemMatcher": { "owner": "angular", "pattern": { "regexp": "^$" }, "background": { "activelyBeginsPattern": "Building|Changes detected", "activelyEndsPattern": "Local:|Application bundle generation (complete|failed)" } }
+    },
+    { "label": "publish: Windows server (folder)", "command": "dotnet", "type": "process", "args": ["publish", "${workspaceFolder}/src/TitaniumAnalytics.Web", "-c", "Release", "-o", "${workspaceFolder}/publish"], "problemMatcher": "$msCompile" }
+  ],
+  "inputs": [
+    { "id": "pythonApp", "type": "promptString", "description": "Folder of the Python app (extreme_analytics_lab)", "default": "..\\working\\extreme_analytics_lab" }
+  ]
+}

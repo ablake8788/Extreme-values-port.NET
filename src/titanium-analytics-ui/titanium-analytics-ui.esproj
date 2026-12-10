@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.VisualStudio.JavaScript.Sdk/1.0.7204101">
+  <!-- The Angular app in Visual Studio 2022 (JavaScript project system). F5 runs "npm start" (ng serve on
+       http://localhost:4200 with a proxy to the ASP.NET Core API on 127.0.0.1:5100).
+       A solution build does not run npm: build the app with "npm run build" (output: TitaniumAnalytics.Web\wwwroot\ui),
+       or let "dotnet publish" of the web project do it. -->
+  <PropertyGroup>
+    <StartupCommand>npm start</StartupCommand>
+    <JavaScriptTestRoot>src\</JavaScriptTestRoot>
+    <JavaScriptTestFramework>Vitest</JavaScriptTestFramework>
+    <ShouldRunBuildScript>false</ShouldRunBuildScript>
+    <ShouldRunNpmInstall>false</ShouldRunNpmInstall>
+    <BuildOutputFolder>$(MSBuildProjectDirectory)\..\TitaniumAnalytics.Web\wwwroot\ui</BuildOutputFolder>
+  </PropertyGroup>
+</Project>

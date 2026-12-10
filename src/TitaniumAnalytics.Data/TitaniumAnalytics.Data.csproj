@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Report history database (SQL Server): the same ta / stg schema as the Python app
+       (database\tables\titanium_analytics_history.sql). -->
+  <ItemGroup>
+    <ProjectReference Include="..\TitaniumAnalytics.Core\TitaniumAnalytics.Core.csproj" />
+  </ItemGroup>
+  <!-- OfflineBuild=true compiles without NuGet packages (used only to check the code where nuget.org
+       cannot be reached); a normal build always includes SQL Server support. -->
+  <ItemGroup Condition="'$(OfflineBuild)' != 'true'">
+    <PackageReference Include="Microsoft.Data.SqlClient" Version="5.2.2" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(OfflineBuild)' == 'true'">
+    <Compile Remove="SqlServerConnectionFactory.cs" />
+  </ItemGroup>
+</Project>

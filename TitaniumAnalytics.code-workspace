@@ -1,0 +1,11 @@
+{
+  "folders": [
+    { "name": "Titanium Analytics (.NET)", "path": "." },
+    { "name": "titanium-analytics-ui (Angular)", "path": "src/titanium-analytics-ui" }
+  ],
+  "settings": {
+    "dotnet.defaultSolution": "TitaniumAnalytics.sln",
+    "files.exclude": { "**/bin": true, "**/obj": true, "**/node_modules": true, "**/.angular": true },
+    "editor.formatOnSave": false
+  }
+}

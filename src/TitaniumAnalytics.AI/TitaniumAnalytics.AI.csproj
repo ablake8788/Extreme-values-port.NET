@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- AI wording for reports and "Ask AI": OpenAI or Azure OpenAI chat completions over HttpClient.
+       Every number the AI writes is checked against the calculated facts. No NuGet packages. -->
+  <ItemGroup>
+    <ProjectReference Include="..\TitaniumAnalytics.Core\TitaniumAnalytics.Core.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,99 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{33E462F3-ADAF-4DD2-9EFF-85F6B4471ED5}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TitaniumAnalytics.Core", "src\TitaniumAnalytics.Core\TitaniumAnalytics.Core.csproj", "{FC4E6E1E-7749-43BA-8236-09A3C7AEA3A7}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tools", "tools", "{EFC40D56-25A8-48EA-AC90-1FBFF461E141}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ParityCheck", "tools\ParityCheck\ParityCheck.csproj", "{D9CC416F-BDEF-44E9-A02D-E5A7211C4B65}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TitaniumAnalytics.AI", "src\TitaniumAnalytics.AI\TitaniumAnalytics.AI.csproj", "{759160B2-51ED-444C-AC08-2BC1F0447C8C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TitaniumAnalytics.Data", "src\TitaniumAnalytics.Data\TitaniumAnalytics.Data.csproj", "{C1281DA2-4245-48BE-97C8-41F4669D350B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TitaniumAnalytics.Web", "src\TitaniumAnalytics.Web\TitaniumAnalytics.Web.csproj", "{0E1B8E50-9DCF-48CB-B4C0-3CD1B60E12E6}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{E079C8C0-E500-4550-963B-39C1B8DB7131}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TitaniumAnalytics.Tests", "tests\TitaniumAnalytics.Tests\TitaniumAnalytics.Tests.csproj", "{F5B62EA2-8E77-4DC6-B369-8CEC975A3FE4}"
+EndProject
+Project("{54A90642-561A-4BB1-A94E-469ADEE60C69}") = "titanium-analytics-ui", "src\titanium-analytics-ui\titanium-analytics-ui.esproj", "{7D2E4C11-5B3A-4E8F-9C21-3A6F0B8E4D52}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{8EC462FD-D22E-90A8-E5CE-7E832BA40C5D}"
+	ProjectSection(SolutionItems) = preProject
+		.editorconfig = .editorconfig
+		.gitignore = .gitignore
+		build.ps1 = build.ps1
+		config.ini = config.ini
+		config.local.ini = config.local.ini
+		config.local.ini.example = config.local.ini.example
+		config.local_orig .ini = config.local_orig .ini
+		Directory.Build.props = Directory.Build.props
+		PORTING_STATUS.md = PORTING_STATUS.md
+		README.md = README.md
+		start.ps1 = start.ps1
+	EndProjectSection
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TitaniumAnalytics.Reports", "src\TitaniumAnalytics.Reports\TitaniumAnalytics.Reports.csproj", "{47908B20-8E20-4770-B4A1-8DC4EE9CD6E4}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{47908B20-8E20-4770-B4A1-8DC4EE9CD6E4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{47908B20-8E20-4770-B4A1-8DC4EE9CD6E4}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{47908B20-8E20-4770-B4A1-8DC4EE9CD6E4}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{47908B20-8E20-4770-B4A1-8DC4EE9CD6E4}.Release|Any CPU.Build.0 = Release|Any CPU
+		{FC4E6E1E-7749-43BA-8236-09A3C7AEA3A7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FC4E6E1E-7749-43BA-8236-09A3C7AEA3A7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FC4E6E1E-7749-43BA-8236-09A3C7AEA3A7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FC4E6E1E-7749-43BA-8236-09A3C7AEA3A7}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D9CC416F-BDEF-44E9-A02D-E5A7211C4B65}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D9CC416F-BDEF-44E9-A02D-E5A7211C4B65}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D9CC416F-BDEF-44E9-A02D-E5A7211C4B65}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D9CC416F-BDEF-44E9-A02D-E5A7211C4B65}.Release|Any CPU.Build.0 = Release|Any CPU
+		{759160B2-51ED-444C-AC08-2BC1F0447C8C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{759160B2-51ED-444C-AC08-2BC1F0447C8C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{759160B2-51ED-444C-AC08-2BC1F0447C8C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{759160B2-51ED-444C-AC08-2BC1F0447C8C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C1281DA2-4245-48BE-97C8-41F4669D350B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C1281DA2-4245-48BE-97C8-41F4669D350B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C1281DA2-4245-48BE-97C8-41F4669D350B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C1281DA2-4245-48BE-97C8-41F4669D350B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0E1B8E50-9DCF-48CB-B4C0-3CD1B60E12E6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0E1B8E50-9DCF-48CB-B4C0-3CD1B60E12E6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0E1B8E50-9DCF-48CB-B4C0-3CD1B60E12E6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0E1B8E50-9DCF-48CB-B4C0-3CD1B60E12E6}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F5B62EA2-8E77-4DC6-B369-8CEC975A3FE4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F5B62EA2-8E77-4DC6-B369-8CEC975A3FE4}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F5B62EA2-8E77-4DC6-B369-8CEC975A3FE4}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F5B62EA2-8E77-4DC6-B369-8CEC975A3FE4}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7D2E4C11-5B3A-4E8F-9C21-3A6F0B8E4D52}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7D2E4C11-5B3A-4E8F-9C21-3A6F0B8E4D52}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7D2E4C11-5B3A-4E8F-9C21-3A6F0B8E4D52}.Debug|Any CPU.Deploy.0 = Debug|Any CPU
+		{7D2E4C11-5B3A-4E8F-9C21-3A6F0B8E4D52}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7D2E4C11-5B3A-4E8F-9C21-3A6F0B8E4D52}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7D2E4C11-5B3A-4E8F-9C21-3A6F0B8E4D52}.Release|Any CPU.Deploy.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{FC4E6E1E-7749-43BA-8236-09A3C7AEA3A7} = {33E462F3-ADAF-4DD2-9EFF-85F6B4471ED5}
+		{D9CC416F-BDEF-44E9-A02D-E5A7211C4B65} = {EFC40D56-25A8-48EA-AC90-1FBFF461E141}
+		{759160B2-51ED-444C-AC08-2BC1F0447C8C} = {33E462F3-ADAF-4DD2-9EFF-85F6B4471ED5}
+		{C1281DA2-4245-48BE-97C8-41F4669D350B} = {33E462F3-ADAF-4DD2-9EFF-85F6B4471ED5}
+		{0E1B8E50-9DCF-48CB-B4C0-3CD1B60E12E6} = {33E462F3-ADAF-4DD2-9EFF-85F6B4471ED5}
+		{47908B20-8E20-4770-B4A1-8DC4EE9CD6E4} = {33E462F3-ADAF-4DD2-9EFF-85F6B4471ED5}
+		{F5B62EA2-8E77-4DC6-B369-8CEC975A3FE4} = {E079C8C0-E500-4550-963B-39C1B8DB7131}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {594454A5-296B-4AE3-86F7-40B2B7D8662E}
+	EndGlobalSection
+EndGlobal

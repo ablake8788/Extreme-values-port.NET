@@ -1,0 +1,759 @@
+[
+ {
+  "key": "small",
+  "method": "bollinger",
+  "summary": {
+   "row_count": 96,
+   "readings_in_file": 96,
+   "baseline_method": "bollinger",
+   "extreme_periods": 6,
+   "persistent_periods": 4,
+   "confirmed_shift_periods": 4,
+   "material_extreme_periods": 0,
+   "abnormal_change_periods": 2,
+   "material_change_periods": 0,
+   "max_gap_minutes": 30.0,
+   "skipped_readings": 0,
+   "max_gap_note": "",
+   "max_abs_zscore": 2.343110715676184
+  }
+ },
+ {
+  "key": "small",
+  "method": "ewma",
+  "summary": {
+   "row_count": 96,
+   "readings_in_file": 96,
+   "baseline_method": "ewma",
+   "extreme_periods": 0,
+   "persistent_periods": 0,
+   "confirmed_shift_periods": 0,
+   "material_extreme_periods": 0,
+   "abnormal_change_periods": 2,
+   "material_change_periods": 0,
+   "max_gap_minutes": 30.0,
+   "skipped_readings": 0,
+   "max_gap_note": "",
+   "max_abs_zscore": 1.698599942765982
+  }
+ },
+ {
+  "key": "small",
+  "method": "percentile",
+  "summary": {
+   "row_count": 96,
+   "readings_in_file": 96,
+   "baseline_method": "percentile",
+   "extreme_periods": 2,
+   "persistent_periods": 6,
+   "confirmed_shift_periods": 11,
+   "material_extreme_periods": 0,
+   "abnormal_change_periods": 2,
+   "material_change_periods": 0,
+   "max_gap_minutes": 30.0,
+   "skipped_readings": 0,
+   "max_gap_note": "",
+   "max_abs_zscore": 2.0226112522010133
+  }
+ },
+ {
+  "key": "small",
+  "method": "iqr",
+  "summary": {
+   "row_count": 96,
+   "readings_in_file": 96,
+   "baseline_method": "iqr",
+   "extreme_periods": 0,
+   "persistent_periods": 0,
+   "confirmed_shift_periods": 0,
+   "material_extreme_periods": 0,
+   "abnormal_change_periods": 2,
+   "material_change_periods": 0,
+   "max_gap_minutes": 30.0,
+   "skipped_readings": 0,
+   "max_gap_note": "",
+   "max_abs_zscore": 2.0226112522010133
+  }
+ },
+ {
+  "key": "small",
+  "method": "mad",
+  "summary": {
+   "row_count": 96,
+   "readings_in_file": 96,
+   "baseline_method": "mad",
+   "extreme_periods": 69,
+   "persistent_periods": 4,
+   "confirmed_shift_periods": 64,
+   "material_extreme_periods": 65,
+   "abnormal_change_periods": 2,
+   "material_change_periods": 0,
+   "max_gap_minutes": 30.0,
+   "skipped_readings": 0,
+   "max_gap_note": "",
+   "max_abs_zscore": 17.427120706575
+  }
+ },
+ {
+  "key": "small",
+  "method": "sametime",
+  "summary": {
+   "row_count": 96,
+   "readings_in_file": 96,
+   "baseline_method": "sametime",
+   "extreme_periods": 0,
+   "persistent_periods": 0,
+   "confirmed_shift_periods": 0,
+   "material_extreme_periods": 0,
+   "abnormal_change_periods": 2,
+   "material_change_periods": 0,
+   "max_gap_minutes": 30.0,
+   "skipped_readings": 0,
+   "max_gap_note": "",
+   "max_abs_zscore": null
+  }
+ },
+ {
+  "file": {
+   "key": "small",
+   "path": "uploads/7b7b51de366e4e58bd3d29c7d24c93e1.csv",
+   "columns": [
+    "DateTime",
+    "AHU 1 (channel 0) [Fahrenheit]",
+    "Date",
+    "Time",
+    "Timezone",
+    "Timestamp (UTC)",
+    "Day/Night"
+   ],
+   "rows": 96,
+   "groups": [],
+   "group_combos": [],
+   "value_column": "AHU 1 (channel 0) [Fahrenheit]",
+   "series_groups": []
+  }
+ },
+ {
+  "key": "csv",
+  "method": "bollinger",
+  "summary": {
+   "row_count": 2999,
+   "readings_in_file": 3000,
+   "baseline_method": "bollinger",
+   "extreme_periods": 236,
+   "persistent_periods": 176,
+   "confirmed_shift_periods": 62,
+   "material_extreme_periods": 21,
+   "abnormal_change_periods": 96,
+   "material_change_periods": 32,
+   "max_gap_minutes": 30.0,
+   "skipped_readings": 1,
+   "max_gap_note": "",
+   "max_abs_zscore": 4.23162310912282
+  }
+ },
+ {
+  "key": "csv",
+  "method": "ewma",
+  "summary": {
+   "row_count": 2999,
+   "readings_in_file": 3000,
+   "baseline_method": "ewma",
+   "extreme_periods": 6,
+   "persistent_periods": 0,
+   "confirmed_shift_periods": 0,
+   "material_extreme_periods": 0,
+   "abnormal_change_periods": 96,
+   "material_change_periods": 32,
+   "max_gap_minutes": 30.0,
+   "skipped_readings": 1,
+   "max_gap_note": "",
+   "max_abs_zscore": 3.1693802370850825
+  }
+ },
+ {
+  "key": "csv",
+  "method": "percentile",
+  "summary": {
+   "row_count": 2999,
+   "readings_in_file": 3000,
+   "baseline_method": "percentile",
+   "extreme_periods": 60,
+   "persistent_periods": 79,
+   "confirmed_shift_periods": 419,
+   "material_extreme_periods": 37,
+   "abnormal_change_periods": 96,
+   "material_change_periods": 32,
+   "max_gap_minutes": 30.0,
+   "skipped_readings": 1,
+   "max_gap_note": "",
+   "max_abs_zscore": 11.632606993434901
+  }
+ },
+ {
+  "key": "csv",
+  "method": "iqr",
+  "summary": {
+   "row_count": 2999,
+   "readings_in_file": 3000,
+   "baseline_method": "iqr",
+   "extreme_periods": 1,
+   "persistent_periods": 0,
+   "confirmed_shift_periods": 0,
+   "material_extreme_periods": 0,
+   "abnormal_change_periods": 96,
+   "material_change_periods": 32,
+   "max_gap_minutes": 30.0,
+   "skipped_readings": 1,
+   "max_gap_note": "",
+   "max_abs_zscore": 11.632606993434901
+  }
+ },
+ {
+  "key": "csv",
+  "method": "mad",
+  "summary": {
+   "row_count": 2999,
+   "readings_in_file": 3000,
+   "baseline_method": "mad",
+   "extreme_periods": 2296,
+   "persistent_periods": 117,
+   "confirmed_shift_periods": 2263,
+   "material_extreme_periods": 2230,
+   "abnormal_change_periods": 96,
+   "material_change_periods": 32,
+   "max_gap_minutes": 30.0,
+   "skipped_readings": 1,
+   "max_gap_note": "",
+   "max_abs_zscore": 64.6239672131115
+  }
+ },
+ {
+  "key": "csv",
+  "method": "sametime",
+  "summary": {
+   "row_count": 2999,
+   "readings_in_file": 3000,
+   "baseline_method": "sametime",
+   "extreme_periods": 7,
+   "persistent_periods": 9,
+   "confirmed_shift_periods": 51,
+   "material_extreme_periods": 4,
+   "abnormal_change_periods": 96,
+   "material_change_periods": 32,
+   "max_gap_minutes": 30.0,
+   "skipped_readings": 1,
+   "max_gap_note": "",
+   "max_abs_zscore": 2.335012024092472
+  }
+ },
+ {
+  "file": {
+   "key": "csv",
+   "path": "uploads/0b70891f1a544daf8e20ed9cafcea3e1.csv",
+   "columns": [
+    "DateTime",
+    "AHU 1 (channel 0) [Fahrenheit]",
+    "Date",
+    "Time",
+    "Timezone",
+    "Timestamp (UTC)",
+    "Day/Night"
+   ],
+   "rows": 3000,
+   "groups": [],
+   "group_combos": [],
+   "value_column": "AHU 1 (channel 0) [Fahrenheit]",
+   "series_groups": []
+  }
+ },
+ {
+  "key": "xlsx",
+  "method": "bollinger",
+  "summary": {
+   "row_count": 24254,
+   "readings_in_file": 24268,
+   "baseline_method": "bollinger",
+   "extreme_periods": 3588,
+   "persistent_periods": 2638,
+   "confirmed_shift_periods": 6093,
+   "material_extreme_periods": 2143,
+   "abnormal_change_periods": 1711,
+   "material_change_periods": 916,
+   "max_gap_minutes": 30.0,
+   "skipped_readings": 14,
+   "max_gap_note": "",
+   "max_abs_zscore": 4.248529160371935
+  }
+ },
+ {
+  "key": "xlsx",
+  "method": "ewma",
+  "summary": {
+   "row_count": 24254,
+   "readings_in_file": 24268,
+   "baseline_method": "ewma",
+   "extreme_periods": 685,
+   "persistent_periods": 500,
+   "confirmed_shift_periods": 99,
+   "material_extreme_periods": 219,
+   "abnormal_change_periods": 1711,
+   "material_change_periods": 916,
+   "max_gap_minutes": 30.0,
+   "skipped_readings": 14,
+   "max_gap_note": "",
+   "max_abs_zscore": null
+  }
+ },
+ {
+  "key": "xlsx",
+  "method": "percentile",
+  "summary": {
+   "row_count": 24254,
+   "readings_in_file": 24268,
+   "baseline_method": "percentile",
+   "extreme_periods": 346,
+   "persistent_periods": 246,
+   "confirmed_shift_periods": 905,
+   "material_extreme_periods": 249,
+   "abnormal_change_periods": 1711,
+   "material_change_periods": 916,
+   "max_gap_minutes": 30.0,
+   "skipped_readings": 14,
+   "max_gap_note": "",
+   "max_abs_zscore": 3.279891171836757
+  }
+ },
+ {
+  "key": "xlsx",
+  "method": "iqr",
+  "summary": {
+   "row_count": 24254,
+   "readings_in_file": 24268,
+   "baseline_method": "iqr",
+   "extreme_periods": 111,
+   "persistent_periods": 60,
+   "confirmed_shift_periods": 379,
+   "material_extreme_periods": 86,
+   "abnormal_change_periods": 1711,
+   "material_change_periods": 916,
+   "max_gap_minutes": 30.0,
+   "skipped_readings": 14,
+   "max_gap_note": "",
+   "max_abs_zscore": 3.279891171836757
+  }
+ },
+ {
+  "key": "xlsx",
+  "method": "mad",
+  "summary": {
+   "row_count": 24254,
+   "readings_in_file": 24268,
+   "baseline_method": "mad",
+   "extreme_periods": 10471,
+   "persistent_periods": 2666,
+   "confirmed_shift_periods": 7938,
+   "material_extreme_periods": 8887,
+   "abnormal_change_periods": 1711,
+   "material_change_periods": 916,
+   "max_gap_minutes": 30.0,
+   "skipped_readings": 14,
+   "max_gap_note": "",
+   "max_abs_zscore": 28.311815286623972
+  }
+ },
+ {
+  "key": "xlsx",
+  "method": "sametime",
+  "summary": {
+   "row_count": 24254,
+   "readings_in_file": 24268,
+   "baseline_method": "sametime",
+   "extreme_periods": 1318,
+   "persistent_periods": 425,
+   "confirmed_shift_periods": 1936,
+   "material_extreme_periods": 1116,
+   "abnormal_change_periods": 1711,
+   "material_change_periods": 916,
+   "max_gap_minutes": 30.0,
+   "skipped_readings": 14,
+   "max_gap_note": "",
+   "max_abs_zscore": 4.447342893058383
+  }
+ },
+ {
+  "file": {
+   "key": "xlsx",
+   "path": "uploads/5ddbb0bb95924d06a7bd9c9a2c0f398b.xlsx",
+   "columns": [
+    "DateTime",
+    "AHU 1 (channel 0) [Fahrenheit]",
+    "Outside Temperature [Fahrenheit]",
+    "Customer",
+    "Site",
+    "Address",
+    "Network Id",
+    "SensorCategory",
+    "Sensor location",
+    "SensorID",
+    "Date",
+    "Time",
+    "Timezone",
+    "Timestamp (UTC)",
+    "Day/Night"
+   ],
+   "rows": 24268,
+   "groups": [
+    {
+     "column": "Customer",
+     "values": [
+      {
+       "value": "La-Z-Boy",
+       "count": 24268
+      }
+     ]
+    },
+    {
+     "column": "Site",
+     "values": [
+      {
+       "value": "La-Z-Boy Jensen Beach",
+       "count": 24268
+      }
+     ]
+    },
+    {
+     "column": "Network Id",
+     "values": [
+      {
+       "value": "0D67DB89-EC85-4B9B-86D5-25CD90B05CB3",
+       "count": 12605
+      },
+      {
+       "value": "FFEF4075-E09F-48A4-B901-7A6A73CCA62B",
+       "count": 11663
+      }
+     ]
+    },
+    {
+     "column": "SensorCategory",
+     "values": [
+      {
+       "value": "AHU1 temperature",
+       "count": 24268
+      }
+     ]
+    },
+    {
+     "column": "Sensor location",
+     "values": [
+      {
+       "value": "1st Floor Lobby One Conference Room 18367E9 (channel 0)",
+       "count": 12605
+      },
+      {
+       "value": "2sc Floor office meeting room 28367E9 (channel 0)",
+       "count": 11663
+      }
+     ]
+    },
+    {
+     "column": "SensorID",
+     "values": [
+      {
+       "value": "0D67DB89-EC85-4B9B-86D5-25CD90B05CB3",
+       "count": 12605
+      },
+      {
+       "value": "FFEF4075-E09F-48A4-B901-7A6A73CCA62B",
+       "count": 11663
+      }
+     ]
+    }
+   ],
+   "group_combos": [
+    {
+     "values": {
+      "Customer": "La-Z-Boy",
+      "Site": "La-Z-Boy Jensen Beach",
+      "Network Id": "0D67DB89-EC85-4B9B-86D5-25CD90B05CB3",
+      "SensorCategory": "AHU1 temperature",
+      "Sensor location": "1st Floor Lobby One Conference Room 18367E9 (channel 0)",
+      "SensorID": "0D67DB89-EC85-4B9B-86D5-25CD90B05CB3"
+     },
+     "count": 12605
+    },
+    {
+     "values": {
+      "Customer": "La-Z-Boy",
+      "Site": "La-Z-Boy Jensen Beach",
+      "Network Id": "FFEF4075-E09F-48A4-B901-7A6A73CCA62B",
+      "SensorCategory": "AHU1 temperature",
+      "Sensor location": "2sc Floor office meeting room 28367E9 (channel 0)",
+      "SensorID": "FFEF4075-E09F-48A4-B901-7A6A73CCA62B"
+     },
+     "count": 11663
+    }
+   ],
+   "value_column": "AHU 1 (channel 0) [Fahrenheit]",
+   "series_groups": [
+    "La-Z-Boy Jensen Beach - 0D67DB89-EC85-4B9B-86D5-25CD90B05CB3",
+    "La-Z-Boy Jensen Beach - FFEF4075-E09F-48A4-B901-7A6A73CCA62B"
+   ]
+  }
+ },
+ {
+  "key": "sites",
+  "method": "bollinger",
+  "summary": {
+   "row_count": 24254,
+   "readings_in_file": 24268,
+   "baseline_method": "bollinger",
+   "extreme_periods": 3588,
+   "persistent_periods": 2638,
+   "confirmed_shift_periods": 6093,
+   "material_extreme_periods": 2143,
+   "abnormal_change_periods": 1711,
+   "material_change_periods": 916,
+   "max_gap_minutes": 30.0,
+   "skipped_readings": 14,
+   "max_gap_note": "",
+   "max_abs_zscore": 4.248529160371935
+  }
+ },
+ {
+  "key": "sites",
+  "method": "ewma",
+  "summary": {
+   "row_count": 24254,
+   "readings_in_file": 24268,
+   "baseline_method": "ewma",
+   "extreme_periods": 685,
+   "persistent_periods": 500,
+   "confirmed_shift_periods": 99,
+   "material_extreme_periods": 219,
+   "abnormal_change_periods": 1711,
+   "material_change_periods": 916,
+   "max_gap_minutes": 30.0,
+   "skipped_readings": 14,
+   "max_gap_note": "",
+   "max_abs_zscore": null
+  }
+ },
+ {
+  "key": "sites",
+  "method": "percentile",
+  "summary": {
+   "row_count": 24254,
+   "readings_in_file": 24268,
+   "baseline_method": "percentile",
+   "extreme_periods": 346,
+   "persistent_periods": 246,
+   "confirmed_shift_periods": 905,
+   "material_extreme_periods": 249,
+   "abnormal_change_periods": 1711,
+   "material_change_periods": 916,
+   "max_gap_minutes": 30.0,
+   "skipped_readings": 14,
+   "max_gap_note": "",
+   "max_abs_zscore": 3.279891171836757
+  }
+ },
+ {
+  "key": "sites",
+  "method": "iqr",
+  "summary": {
+   "row_count": 24254,
+   "readings_in_file": 24268,
+   "baseline_method": "iqr",
+   "extreme_periods": 111,
+   "persistent_periods": 60,
+   "confirmed_shift_periods": 379,
+   "material_extreme_periods": 86,
+   "abnormal_change_periods": 1711,
+   "material_change_periods": 916,
+   "max_gap_minutes": 30.0,
+   "skipped_readings": 14,
+   "max_gap_note": "",
+   "max_abs_zscore": 3.279891171836757
+  }
+ },
+ {
+  "key": "sites",
+  "method": "mad",
+  "summary": {
+   "row_count": 24254,
+   "readings_in_file": 24268,
+   "baseline_method": "mad",
+   "extreme_periods": 10471,
+   "persistent_periods": 2666,
+   "confirmed_shift_periods": 7938,
+   "material_extreme_periods": 8887,
+   "abnormal_change_periods": 1711,
+   "material_change_periods": 916,
+   "max_gap_minutes": 30.0,
+   "skipped_readings": 14,
+   "max_gap_note": "",
+   "max_abs_zscore": 28.311815286623972
+  }
+ },
+ {
+  "key": "sites",
+  "method": "sametime",
+  "summary": {
+   "row_count": 24254,
+   "readings_in_file": 24268,
+   "baseline_method": "sametime",
+   "extreme_periods": 1318,
+   "persistent_periods": 425,
+   "confirmed_shift_periods": 1936,
+   "material_extreme_periods": 1116,
+   "abnormal_change_periods": 1711,
+   "material_change_periods": 916,
+   "max_gap_minutes": 30.0,
+   "skipped_readings": 14,
+   "max_gap_note": "",
+   "max_abs_zscore": 4.447342893058383
+  }
+ },
+ {
+  "file": {
+   "key": "sites",
+   "path": "converted/2_sensors_La-Z-Boy_last_4_months_converted.xlsx",
+   "columns": [
+    "DateTime",
+    "AHU 1 (channel 0) [Fahrenheit]",
+    "Outside Temperature [Fahrenheit]",
+    "Customer",
+    "Site",
+    "Address",
+    "Network Id",
+    "SensorCategory",
+    "Sensor location",
+    "SensorID",
+    "Date",
+    "Time",
+    "Timezone",
+    "Timestamp (UTC)",
+    "Day/Night"
+   ],
+   "rows": 24268,
+   "groups": [
+    {
+     "column": "Customer",
+     "values": [
+      {
+       "value": "La-Z-Boy",
+       "count": 24268
+      }
+     ]
+    },
+    {
+     "column": "Site",
+     "values": [
+      {
+       "value": "La-Z-Boy Jensen Beach",
+       "count": 12605
+      },
+      {
+       "value": "La-Z-Boy Pickerington",
+       "count": 11663
+      }
+     ]
+    },
+    {
+     "column": "Address",
+     "values": [
+      {
+       "value": "4360 NW Federal Highway Jensen Beach, FL 34957, USA",
+       "count": 12605
+      },
+      {
+       "value": "16965 NW Federal Highway Jensen Beach, FL 34957, USA",
+       "count": 11663
+      }
+     ]
+    },
+    {
+     "column": "Network Id",
+     "values": [
+      {
+       "value": "0D67DB89-EC85-4B9B-86D5-25CD90B05CB3",
+       "count": 12605
+      },
+      {
+       "value": "FFEF4075-E09F-48A4-B901-7A6A73CCA62B",
+       "count": 11663
+      }
+     ]
+    },
+    {
+     "column": "SensorCategory",
+     "values": [
+      {
+       "value": "AHU1 temperature",
+       "count": 24268
+      }
+     ]
+    },
+    {
+     "column": "Sensor location",
+     "values": [
+      {
+       "value": "1st Floor Lobby One Conference Room 18367E9 (channel 0)",
+       "count": 12605
+      },
+      {
+       "value": "2sc Floor office meeting room 28367E9 (channel 0)",
+       "count": 11663
+      }
+     ]
+    },
+    {
+     "column": "SensorID",
+     "values": [
+      {
+       "value": "0D67DB89-EC85-4B9B-86D5-25CD90B05CB3",
+       "count": 12605
+      },
+      {
+       "value": "FFEF4075-E09F-48A4-B901-7A6A73CCA62B",
+       "count": 11663
+      }
+     ]
+    }
+   ],
+   "group_combos": [
+    {
+     "values": {
+      "Customer": "La-Z-Boy",
+      "Site": "La-Z-Boy Jensen Beach",
+      "Address": "4360 NW Federal Highway Jensen Beach, FL 34957, USA",
+      "Network Id": "0D67DB89-EC85-4B9B-86D5-25CD90B05CB3",
+      "SensorCategory": "AHU1 temperature",
+      "Sensor location": "1st Floor Lobby One Conference Room 18367E9 (channel 0)",
+      "SensorID": "0D67DB89-EC85-4B9B-86D5-25CD90B05CB3"
+     },
+     "count": 12605
+    },
+    {
+     "values": {
+      "Customer": "La-Z-Boy",
+      "Site": "La-Z-Boy Pickerington",
+      "Address": "16965 NW Federal Highway Jensen Beach, FL 34957, USA",
+      "Network Id": "FFEF4075-E09F-48A4-B901-7A6A73CCA62B",
+      "SensorCategory": "AHU1 temperature",
+      "Sensor location": "2sc Floor office meeting room 28367E9 (channel 0)",
+      "SensorID": "FFEF4075-E09F-48A4-B901-7A6A73CCA62B"
+     },
+     "count": 11663
+    }
+   ],
+   "value_column": "AHU 1 (channel 0) [Fahrenheit]",
+   "series_groups": [
+    "La-Z-Boy Jensen Beach",
+    "La-Z-Boy Pickerington"
+   ]
+  }
+ }
+]

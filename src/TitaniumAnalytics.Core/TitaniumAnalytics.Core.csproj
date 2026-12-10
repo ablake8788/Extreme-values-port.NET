@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The analysis engine, file reader and report facts. No NuGet packages: only the .NET 8 base library. -->
+  <PropertyGroup>
+    <RootNamespace>TitaniumAnalytics.Core</RootNamespace>
+  </PropertyGroup>
+</Project>

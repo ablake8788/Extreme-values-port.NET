@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Sign in - Extreme &amp; Change Analytics Lab</title>
+<style>
+  :root { --g:#1f2a33; --line:#d5dbe1; --signal:#2f6fed; --muted:#5d6975; }
+  * { box-sizing: border-box; }
+  body { margin:0; min-height:100vh; display:grid; grid-template-rows:auto 1fr; background:#edf0f3; color:var(--g);
+         font-family:"Segoe UI Variable Text","Segoe UI",system-ui,Arial,sans-serif; }
+  header { color:#eef2f5; border-bottom:3px solid var(--signal);
+           background:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px),
+                      linear-gradient(180deg,#334350,var(--g)); }
+  header > div { max-width:1100px; margin:0 auto; padding:20px 24px; display:flex; align-items:center; gap:16px; }
+  .mark { width:44px; height:44px; border-radius:9px; display:grid; place-items:center;
+          background:linear-gradient(145deg,#b9c3cc,#7e8a96 55%,#aab5bf); color:var(--g);
+          font:700 19px Bahnschrift,"Segoe UI",Arial,sans-serif; box-shadow:inset 0 1px 0 rgba(255,255,255,.6); }
+  header small { display:block; color:#a9b6c2; font:13px Bahnschrift,"Segoe UI",Arial,sans-serif; }
+  header strong { font:600 20px Bahnschrift,"Segoe UI",Arial,sans-serif; }
+  main { display:grid; place-items:start center; padding:56px 16px; }
+  form { width:100%; max-width:380px; background:#fff; border:1px solid var(--line); border-radius:6px; padding:28px; }
+  h1 { font:600 21px Bahnschrift,"Segoe UI",Arial,sans-serif; margin:0 0 4px; }
+  p.sub { margin:0 0 20px; color:var(--muted); font-size:13.5px; }
+  label + input + label, input + label { margin-top:14px; }
+  label { display:block; font-size:12.5px; font-weight:600; color:#3a4753; margin-bottom:6px; }
+  input[type=password], input[type=text] { width:100%; height:40px; padding:0 12px; border:1px solid var(--line); border-radius:6px; font:inherit; font-size:15px; }
+  input[type=password]:focus, input[type=text]:focus { outline:none; border-color:var(--signal); box-shadow:0 0 0 3px rgba(47,111,237,.18); }
+  button { margin-top:16px; width:100%; height:42px; border:0; border-radius:6px; background:var(--signal); color:#fff;
+           font:600 15px "Segoe UI",Arial,sans-serif; cursor:pointer; }
+  button:hover { background:#2159c9; }
+  .err { margin:0 0 14px; padding:9px 12px; border-radius:6px; background:#fde5e3; color:#a1261c; font-size:13.5px; }
+  .detail { margin:-6px 0 14px; font:11.5px Consolas,monospace; color:#5d6975; word-break:break-all; }
+</style></head>
+<body>
+<header><div><div class="mark" aria-hidden="true">Ti</div><div><small>Titanium Analytics</small><strong>Extreme &amp; Change Analytics Lab</strong></div></div></header>
+<main>
+<form method="post" action="/login">
+  <h1>Sign in</h1>
+  <p class="sub">Enter your user name and the access password to continue.</p>
+  {{error}}
+  <label for="username">User name</label>
+  <input type="text" id="username" name="username" value="{{user}}" autocomplete="username" maxlength="80" spellcheck="false">
+  <label for="password">Password</label>
+  <input type="password" id="password" name="password" autocomplete="current-password" required autofocus>
+  <input type="hidden" name="csrf" value="{{csrf}}">
+  <input type="hidden" name="next" value="{{next}}">
+  <button type="submit">Sign in</button>
+</form>
+</main>
+</body></html>

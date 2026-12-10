@@ -1,0 +1,28 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    
+    {
+      "name": "API + pages (ASP.NET Core)",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build: .NET",
+      "program": "${workspaceFolder}/src/TitaniumAnalytics.Web/bin/Debug/net8.0/TitaniumAnalytics.Web.dll",
+      "cwd": "${workspaceFolder}/src/TitaniumAnalytics.Web",
+      "env": { "ASPNETCORE_ENVIRONMENT": "Development", "ASPNETCORE_URLS": "http://127.0.0.1:5100" },
+      "serverReadyAction": { "action": "openExternally", "pattern": "Now listening on:\\s+(https?://\\S+)" },
+      "stopAtEntry": false
+    },
+    {
+      "name": "Angular (ng serve, Chrome)",
+      "type": "chrome",
+      "request": "launch",
+      "preLaunchTask": "angular: serve",
+      "url": "http://localhost:4200",
+      "webRoot": "${workspaceFolder}/src/titanium-analytics-ui"
+    }
+  ],
+  "compounds": [
+    { "name": "Full stack: API + Angular", "configurations": ["API + pages (ASP.NET Core)", "Angular (ng serve, Chrome)"], "stopAll": true }
+  ]
+}
