@@ -20,8 +20,7 @@ import { AppInfo } from '../core/models';
           <dt>Report history</dt><dd>{{ history() }}</dd>
         </dl>
         <h3>Not in the .NET version yet</h3>
-        <p class="muted">These buttons answer "not in the .NET version yet" (HTTP 501). The original page is at
-          <a href="/classic">/classic</a>; see PORTING_STATUS.md.</p>
+        <p class="muted">These buttons on the Analysis tab answer "not in the .NET version yet" (HTTP 501); see PORTING_STATUS.md.</p>
         <ul>@for (p of i.not_ported; track p) { <li><code>{{ p }}</code></li> }</ul>
       }
     </section>`,

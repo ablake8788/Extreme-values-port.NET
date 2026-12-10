@@ -12,6 +12,7 @@ describe('App', () => {
     await fixture.whenStable();
     const el = fixture.nativeElement as HTMLElement;
     expect(el.querySelector('header strong')?.textContent).toContain('Extreme & Change Analytics Lab');
-    expect(el.querySelectorAll('nav a').length).toBe(4);
+    expect(el.querySelectorAll('nav a').length).toBe(3);
+    expect(el.querySelector('iframe.analysis')?.getAttribute('src')).toBe('/classic');
   });
 });

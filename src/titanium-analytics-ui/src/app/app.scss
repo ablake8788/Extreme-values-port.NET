@@ -10,3 +10,6 @@ nav a { color: #d6dee5; text-decoration: none; padding: 8px 12px; border-radius:
 nav a:hover { background: rgba(255,255,255,.08); }
 nav a.on { background: rgba(255,255,255,.14); color: #fff; font-weight: 600; }
 main { max-width: 1280px; margin: 0 auto; padding: 20px 24px 60px; }
+/* Analysis tab: the full analysis page fills the window under the header */
+iframe.analysis { display: block; width: 100%; height: calc(100vh - 79px); border: 0; background: #fff; }
+iframe.analysis[hidden] { display: none; }

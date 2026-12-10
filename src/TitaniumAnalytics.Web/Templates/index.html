@@ -8,6 +8,15 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.4/chart.umd.min.js"></script>
 </head>
 <body>
+<script>
+  // Shown as the Analysis tab of the app frame: the frame has the title and the History / About tabs,
+  // so this page shows only its analysis part (no header, no tab bar of its own).
+  if (window.self !== window.top) {
+    document.documentElement.classList.add('embedded');
+    try { sessionStorage.setItem('talTab', 'analysis'); } catch (e) { /* storage off */ }
+  }
+</script>
+<style>.embedded body > header, .embedded #talTabs { display: none !important; }</style>
 <header>
   <div>
     <span class="eyebrow">TIME-SERIES ANALYTICS</span>

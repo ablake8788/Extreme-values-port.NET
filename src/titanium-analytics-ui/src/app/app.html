@@ -6,8 +6,12 @@
       <a routerLink="/" routerLinkActive="on" [routerLinkActiveOptions]="{ exact: true }">Analysis</a>
       <a routerLink="/history" routerLinkActive="on">History</a>
       <a routerLink="/about" routerLinkActive="on">About</a>
-      <a href="/classic" title="The original page (all features of the Python app's screens)">Classic page</a>
     </nav>
   </div>
 </header>
-<main><router-outlet /></main>
+<!-- Analysis: the full analysis page (every report button). It stays loaded while another tab is open,
+     so an analysis in progress is not lost when you look at History or About. -->
+<iframe class="analysis" src="/classic" title="Analysis" [hidden]="!onAnalysis()"></iframe>
+@if (!onAnalysis()) {
+  <main><router-outlet /></main>
+}
