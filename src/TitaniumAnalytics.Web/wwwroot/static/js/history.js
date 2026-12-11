@@ -119,7 +119,7 @@
     document.body.classList.toggle('tal-tab-utility', tab === 'utility');
     if (tab === 'utility' && window.TAL_converter) window.TAL_converter.build();   // converter.js
     document.querySelectorAll('#talTabs [data-tab]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === tab)));
-    try { sessionStorage.setItem('talTab', tab); } catch (e) { /* storage off */ }
+    if (!window.TAL_forcedTab) try { sessionStorage.setItem('talTab', tab); } catch (e) { /* storage off */ }
     if (hist && !built) build();
     window.scrollTo({ top: 0 });
   }
@@ -512,12 +512,12 @@
         <button type="button" class="secondary" data-hs="dl">Download chart (PNG)</button>
         <button type="button" class="secondary" data-hs="em">Email chart</button>
       </div>
-      <img class="hi-chart" alt="Summary chart of runs ${sc.runs.map((x) => '#' + x.run_id).join(', ')}" src="data:image/png;base64,${sc.chart_png_base64}">
+      <img class="hi-chart" alt="Summary chart of runs ${sc.runs.map((x) => '#' + x.run_id).join(', ')}" src="${window.TAL_chartSrc(sc)}">
       ${sc.rows && sc.rows.length ? `<details class="hi-ix" data-hs="ix"><summary>Interactive chart - all sensors: zoom, pages, extremes, save, email</summary>
         <div class="hi-cx" data-hs="cx"></div></details>` : ''}`;
     const blob = () => chartBlob(sc);
-    host.querySelector('[data-hs=dl]').onclick = () => download(blob(), name);
-    host.querySelector('[data-hs=em]').onclick = () => window.TAL_email && window.TAL_email.open({ blob: blob(), filename: name });
+    host.querySelector('[data-hs=dl]').onclick = async () => download(await blob(), name);
+    host.querySelector('[data-hs=em]').onclick = async () => window.TAL_email && window.TAL_email.open({ blob: await blob(), filename: name });
     // the interactive summary: every sensor on one time line, same toolbar as a single chart (built when opened)
     const ix = host.querySelector('[data-hs=ix]');
     if (ix) ix.addEventListener('toggle', () => { if (ix.open && !ix.dataset.built) { ix.dataset.built = '1'; buildSummaryChart(); } });
@@ -568,7 +568,7 @@
         <button type="button" class="secondary" data-hi="dlmd">Download report (Markdown)</button>
       </div>
       <p class="hi-msg" data-hi="msg3" role="status"></p>
-      <img class="hi-chart" alt="Chart of run #${d.run.id}" src="data:image/png;base64,${d.chart_png_base64}">
+      <img class="hi-chart" alt="Chart of run #${d.run.id}" src="${window.TAL_chartSrc(d)}">
       ${d.rows && d.rows.length ? `<details class="hi-ix" data-hi="ix"><summary>Interactive chart - zoom, pages, extremes, save, email</summary>
         <div class="hi-cx" data-hi="cx"></div></details>` : ''}
       <div class="hi-find">${md}</div>`;
@@ -594,16 +594,17 @@
     }
     }
     const tag = d.run.sensor_id ? `_${String(d.run.site || '').replace(/[^A-Za-z0-9]+/g, '_')}` : '';
-    h('[data-hi=dlchart]').onclick = () => download(chartBlob(d), `${d.file_base}${tag}_chart_${d.period}.png`);
-    h('[data-hi=emchart]').onclick = () => window.TAL_email && window.TAL_email.open({ blob: chartBlob(d), filename: `${d.file_base}${tag}_chart_${d.period}.png` });
+    h('[data-hi=dlchart]').onclick = async () => download(await chartBlob(d), `${d.file_base}${tag}_chart_${d.period}.png`);
+    h('[data-hi=emchart]').onclick = async () => window.TAL_email && window.TAL_email.open({ blob: await chartBlob(d), filename: `${d.file_base}${tag}_chart_${d.period}.png` });
     h('[data-hi=dlmd]').onclick = () => download(new Blob([d.markdown], { type: 'text/markdown' }), `${d.base_name}.md`);
   }
 
   function chartBlob(d) {
+    if (d.chart_svg_base64 && window.TAL_svgToPng) return window.TAL_svgToPng(d.chart_svg_base64);   // .NET: SVG chart -> PNG file
     const bytes = atob(d.chart_png_base64);
     const arr = new Uint8Array(bytes.length);
     for (let i = 0; i < bytes.length; i++) arr[i] = bytes.charCodeAt(i);
-    return new Blob([arr], { type: 'image/png' });
+    return Promise.resolve(new Blob([arr], { type: 'image/png' }));
   }
   function download(blob, name) {
     const url = URL.createObjectURL(blob);
@@ -687,6 +688,7 @@
     tabs();
     let tab = 'analysis';
     try { tab = sessionStorage.getItem('talTab') || 'analysis'; } catch (e) { /* storage off */ }
+    if (window.TAL_forcedTab) tab = window.TAL_forcedTab;   // embedded in the Angular frame
     if (tab === 'history' || tab === 'utility') show(tab);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();

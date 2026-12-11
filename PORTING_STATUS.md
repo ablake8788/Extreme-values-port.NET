@@ -14,6 +14,7 @@ Source: `working\extreme_analytics_lab` (Flask, pandas), build 45 / v1.0.45.
 | Report history writer (Site, Sensor, SourceFile, AnalysisRun, stg + usp loads, ResultFile CSV, TimeGap, Report, ReferenceDocument; schema 1.1 and 1.2) | `history_writer.py`, `history_db.py` | `Data/HistoryWriter.cs` | Same SQL and columns as Python. **Not yet run against a real SQL Server** – please test with your PBI_Projects database. |
 | History tab reader: filters, runs, months of a run | `history_reader.py` | `Data/HistoryReader.cs` | Same SQL. Not yet run against SQL Server. |
 | `/api/history/status`, `save-analysis` (incl. one run per site), `filters`, `runs`, `runs/{id}/periods` | `routes/history.py` | `OtherEndpoints.cs` | |
+| History report of a run (`runs/{id}/report`), summary chart of several runs (`summary-chart`), "Save report to history" (`save-report`) | `history_reader.load_table / build_report / summary_chart`, `routes/history.py` | `Data/HistoryReader.Runs.cs`, `Endpoints/HistoryReportEndpoints.cs` | Charts are SVG (`chart_svg_base64`); Download chart converts to PNG in the browser. Report building tested offline; the SQL reading not yet run against SQL Server. |
 | Email: status, send-file (To/CC lists, typed addresses, domains, size limit, log) | `emailer.py`, `routes/email.py` | `Web/Services/EmailService.cs` | Port 465 (implicit SSL) not supported; use 587. |
 | Server mode: login, lockout, signed form token, secure cookies, security headers, upload cleanup, Log out button, werkzeug pbkdf2 hashes | `security.py`, `server_settings.py` | `Web/Services/Security.cs` | Tested: 401 / redirect without login, wrong and right password, headers. |
 | Settings: config.ini → config.local.ini → environment variables | `config.py`, `server_settings.py` | `Core/Config/IniSettings.cs` | Same files and keys. |
@@ -25,7 +26,7 @@ Source: `working\extreme_analytics_lab` (Flask, pandas), build 45 / v1.0.45.
 | Questions document (`/api/ask-report`), email a generated report (`/api/email/send`) | `qa_report.py`, `routes/email.py` | `Reports/QaReport.cs`, `OtherEndpoints.cs` | |
 | Generated files: Download, Print, Open in Word / Excel, Save as, Open folder (`/api/ai-report/file|print|open|copy`, `open-folder`) | `routes/ai_report.py`, `print_view.py` | `Web/Services/ReportStore.cs` | Same names, tokens, 24 h keep, copy to `[reports] output_folder` in local mode. |
 | Original page (HTML / JS / CSS) | `templates`, `static` | `/classic` | Served unchanged, except that the report chart comes as SVG (`app.js`: `TAL_chartSrc`, Download chart makes the PNG in the browser). |
-| New: Angular app (Analysis, History, About) | – | `src/titanium-analytics-ui` | Build, unit test and a browser click-through (upload → analyze → chart → Ask AI → listing). |
+| New: Angular app (Analysis, History, About) – Analysis and History show the full pages | – | `src/titanium-analytics-ui` | Build, unit test and a browser click-through (upload → analyze → chart → Ask AI → listing). |
 
 ## Not ported yet (the API answers HTTP 501 "not in the .NET version yet")
 
@@ -33,7 +34,6 @@ Source: `working\extreme_analytics_lab` (Flask, pandas), build 45 / v1.0.45.
 |---|---|---|
 | Live system (InfluxDB + ScyllaDB) | `services/sources/*` | InfluxDB.Client and CassandraCSharpDriver packages. |
 | File converter (Utility tab) | `file_converter.py`, `routes/converter.py` | |
-| History report and summary chart, "Save report to history" | `history_reader.build_report`, `routes/history.py` | The AI report already saves its files to the history database when a run id is sent. |
 | 3D chart PNG of the chart explorer (`/api/chart3d`) | `charts3d.py` | |
 
 ## How the reports are written

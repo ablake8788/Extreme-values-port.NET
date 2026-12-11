@@ -1,7 +1,7 @@
 {
-  "/api": { "target": "http://127.0.0.1:5100", "secure": false, "changeOrigin": false },
-  "/classic": { "target": "http://127.0.0.1:5100", "secure": false },
-  "/static": { "target": "http://127.0.0.1:5100", "secure": false },
-  "/login": { "target": "http://127.0.0.1:5100", "secure": false },
-  "/logout": { "target": "http://127.0.0.1:5100", "secure": false }
+  "/api": { "target": "http://127.0.0.1:5200", "secure": false, "changeOrigin": false },
+  "/classic": { "target": "http://127.0.0.1:5200", "secure": false },
+  "/static": { "target": "http://127.0.0.1:5200", "secure": false },
+  "/login": { "target": "http://127.0.0.1:5200", "secure": false },
+  "/logout": { "target": "http://127.0.0.1:5200", "secure": false }
 }

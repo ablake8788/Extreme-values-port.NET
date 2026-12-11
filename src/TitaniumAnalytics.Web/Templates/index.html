@@ -10,13 +10,17 @@
 <body>
 <script>
   // Shown as the Analysis tab of the app frame: the frame has the title and the History / About tabs,
-  // so this page shows only its analysis part (no header, no tab bar of its own).
+  // so this page shows only its analysis or history part (no header, no tab bar of its own).
   if (window.self !== window.top) {
     document.documentElement.classList.add('embedded');
-    try { sessionStorage.setItem('talTab', 'analysis'); } catch (e) { /* storage off */ }
+    // each frame shows one panel: ?tab=history for the History tab, else Analysis
+    window.TAL_forcedTab = new URLSearchParams(location.search).get('tab') === 'history' ? 'history' : 'analysis';
   }
 </script>
-<style>.embedded body > header, .embedded #talTabs { display: none !important; }</style>
+<style>.embedded body > header, .embedded #talTabs { display: none !important; }
+  /* History frame: no analysis workflow rail, the history panel uses the full width */
+  .embedded body.tal-tab-history .ti-rail { display: none !important; }
+  .embedded body.tal-tab-history .ti-shell { grid-template-columns: minmax(0, 1fr) !important; }</style>
 <header>
   <div>
     <span class="eyebrow">TIME-SERIES ANALYTICS</span>

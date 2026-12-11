@@ -10,7 +10,7 @@ public sealed class HistoryReadException(string message) : Exception(message);
 /// Port of history_reader.py (History tab, read only): the sites and sensors with saved runs, the runs
 /// in a period of run dates, and the months of data in a run. Nothing here writes to the database.
 /// </summary>
-public sealed class HistoryReader(Func<HistorySettings> settings, IHistoryConnectionFactory connections)
+public sealed partial class HistoryReader(Func<HistorySettings> settings, IHistoryConnectionFactory connections)
 {
     public static readonly (string Key, string Label)[] Periods =
     [
@@ -62,7 +62,7 @@ public sealed class HistoryReader(Func<HistorySettings> settings, IHistoryConnec
         }
     }
 
-    static DateOnly? Day(string? v)
+    public static DateOnly? Day(string? v)
     {
         if (string.IsNullOrEmpty(v)) return null;
         string s = v.Length >= 10 ? v[..10] : v;

@@ -4,7 +4,7 @@
     "TitaniumAnalytics (local)": {
       "commandName": "Project",
       "launchBrowser": true,
-      "applicationUrl": "http://127.0.0.1:5100",
+      "applicationUrl": "http://127.0.0.1:5200",
       "environmentVariables": {
         "ASPNETCORE_ENVIRONMENT": "Development",
         "APP_MODE": "local"
@@ -13,7 +13,7 @@
     "TitaniumAnalytics (server mode, login)": {
       "commandName": "Project",
       "launchBrowser": true,
-      "applicationUrl": "http://127.0.0.1:5100",
+      "applicationUrl": "http://127.0.0.1:5200",
       "environmentVariables": {
         "ASPNETCORE_ENVIRONMENT": "Development",
         "APP_MODE": "server"

@@ -16,7 +16,7 @@ public static class ReportCharts
     ];
 
     /// <summary>series_blocks: [(start, end, label, colour)] for an "All sites" table, else empty.</summary>
-    public static List<(int A, int B, string Label, string Color)> SeriesBlocks(AnalysisTable t)
+    public static List<(int A, int B, string Label, string Color)> SeriesBlocks(AnalysisTable t, int colorOffset = 0)
     {
         var groups = t.SeriesGroups;
         var outList = new List<(int, int, string, string)>();
@@ -28,7 +28,7 @@ public static class ReportCharts
             string sid = g.SensorId ?? "";
             var parts = new[] { g.Group ?? "", sid.Length > 0 && !sid.EndsWith("IDs") ? $"SensorID {sid}" : sid }.Where(x => x.Length > 0);
             string label = string.Join(" · ", parts);
-            outList.Add((at, at + g.RowCount, label.Length > 0 ? label : $"Series {k + 1}", SeriesColors[k % SeriesColors.Length]));
+            outList.Add((at, at + g.RowCount, label.Length > 0 ? label : $"Series {k + 1}", SeriesColors[(k + colorOffset) % SeriesColors.Length]));
             at += g.RowCount;
         }
         return outList;
@@ -95,7 +95,7 @@ public static class ReportCharts
         }).ToList();
     }
 
-    public static ChartSpec AnalysisChart(AnalysisTable t, string valueLabel, ExtremeParams ext, double widthIn = 6.5, double heightIn = 4.3)
+    public static ChartSpec AnalysisChart(AnalysisTable t, string valueLabel, ExtremeParams ext, double widthIn = 6.5, double heightIn = 4.3, int colorOffset = 0)
     {
         bool isDate = t.Timestamp.IsDateTime;
         double[] x = new double[t.Count];
@@ -120,7 +120,7 @@ public static class ReportCharts
                                      Dashed = dashed, LineWidthPt = w, SecondaryAxis = secondary, InLegend = inLegend };
         }
 
-        var blocks = SeriesBlocks(t);
+        var blocks = SeriesBlocks(t, colorOffset);
         bool single = blocks.Count == 0;
         if (single) blocks = [(0, t.Count, valueLabel, "2F6FED")];
         bool band = t.UpperLimit.Any(double.IsFinite);

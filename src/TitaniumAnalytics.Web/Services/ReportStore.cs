@@ -167,6 +167,14 @@ public sealed partial class ReportStore(Settings settings)
         catch (Exception) { /* the report is still served without it */ }
     }
 
+    /// <summary>The snapshot kept with a report (KeepSnapshot), or null.</summary>
+    public static System.Text.Json.Nodes.JsonObject? Snapshot(string reportPath)
+    {
+        var p = Path.Combine(Path.GetDirectoryName(reportPath)!, Path.GetFileNameWithoutExtension(reportPath) + ".hist.json");
+        try { return File.Exists(p) ? System.Text.Json.Nodes.JsonNode.Parse(File.ReadAllText(p)) as System.Text.Json.Nodes.JsonObject : null; }
+        catch (Exception) { return null; }
+    }
+
     /// <summary>The entry the page lists for a generated report.</summary>
     public Dictionary<string, object?> Entry(string token, string name, byte[] blob, string kind, string? savedTo) => new()
     {

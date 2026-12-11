@@ -9,9 +9,12 @@
     </nav>
   </div>
 </header>
-<!-- Analysis: the full analysis page (every report button). It stays loaded while another tab is open,
-     so an analysis in progress is not lost when you look at History or About. -->
-<iframe class="analysis" src="/classic" title="Analysis" [hidden]="!onAnalysis()"></iframe>
-@if (!onAnalysis()) {
+<!-- Analysis and History are the full pages (every button). Each stays loaded while another tab is open,
+     so work in progress is not lost when you switch tabs. -->
+<iframe class="page" src="/classic" title="Analysis" [hidden]="tab() !== 'analysis'"></iframe>
+@if (historyOpened()) {
+  <iframe class="page" src="/classic?tab=history" title="History" [hidden]="tab() !== 'history'"></iframe>
+}
+@if (tab() === 'other') {
   <main><router-outlet /></main>
 }

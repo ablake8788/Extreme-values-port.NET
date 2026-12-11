@@ -152,9 +152,6 @@ public static partial class OtherEndpoints
     public static readonly (string Method, string Path, string Feature)[] NotPorted =
     [
         ("POST", "/api/chart3d", "3D chart"),
-        ("POST", "/api/history/save-report", "Save a report to history"),
-        ("POST", "/api/history/runs/{runId}/report", "History report"),
-        ("POST", "/api/history/summary-chart", "History summary chart"),
         ("GET", "/api/source/status", "Live system (InfluxDB / ScyllaDB)"),
         ("GET", "/api/source/sites", "Live system (InfluxDB / ScyllaDB)"),
         ("GET", "/api/source/points", "Live system (InfluxDB / ScyllaDB)"),

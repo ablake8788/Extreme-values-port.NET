@@ -9,7 +9,7 @@
       "preLaunchTask": "build: .NET",
       "program": "${workspaceFolder}/src/TitaniumAnalytics.Web/bin/Debug/net8.0/TitaniumAnalytics.Web.dll",
       "cwd": "${workspaceFolder}/src/TitaniumAnalytics.Web",
-      "env": { "ASPNETCORE_ENVIRONMENT": "Development", "ASPNETCORE_URLS": "http://127.0.0.1:5100" },
+      "env": { "ASPNETCORE_ENVIRONMENT": "Development", "ASPNETCORE_URLS": "http://127.0.0.1:5200" },
       "serverReadyAction": { "action": "openExternally", "pattern": "Now listening on:\\s+(https?://\\S+)" },
       "stopAtEntry": false
     },

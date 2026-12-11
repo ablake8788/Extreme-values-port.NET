@@ -63,6 +63,7 @@ if (Directory.Exists(ui))
 
 ApiEndpoints.Map(app);
 ReportEndpoints.Map(app);
+HistoryReportEndpoints.Map(app);
 OtherEndpoints.Map(app);
 app.MapGet("/api/defaults", () =>
 {
