@@ -41,6 +41,71 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution 
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TitaniumAnalytics.Reports", "src\TitaniumAnalytics.Reports\TitaniumAnalytics.Reports.csproj", "{47908B20-8E20-4770-B4A1-8DC4EE9CD6E4}"
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "info_main", "info_main", "{02EA681E-C7D8-13C7-8484-4AC65E1B71E8}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "compare", "compare", "{597B475D-C68E-48F0-AD5A-63ED8BD4A0EB}"
+	ProjectSection(SolutionItems) = preProject
+		info_main\compare\Python_vs_CSharp_Comparison.docx = info_main\compare\Python_vs_CSharp_Comparison.docx
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "angular", "angular", "{132CC313-FB92-4392-94E6-F50F35529E4A}"
+	ProjectSection(SolutionItems) = preProject
+		info_main\angular\Angular_Technical_Guide.docx = info_main\angular\Angular_Technical_Guide.docx
+		info_main\angular\Angular_Technical_Guide_Illustrated.docx = info_main\angular\Angular_Technical_Guide_Illustrated.docx
+		info_main\angular\Titanium_Analytics_NET8_Installation_Manual.docx = info_main\angular\Titanium_Analytics_NET8_Installation_Manual.docx
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "architechture", "architechture", "{42A83DA6-AC9F-4B88-845B-D496E7AFF58C}"
+	ProjectSection(SolutionItems) = preProject
+		info_main\architechture\Extreme_Analytics_Architecture_Design.docx = info_main\architechture\Extreme_Analytics_Architecture_Design.docx
+		info_main\architechture\Extreme_Analytics_Architecture_Design_v1.docx = info_main\architechture\Extreme_Analytics_Architecture_Design_v1.docx
+		info_main\architechture\Titanium_Analytics_NET8_Architecture_and_Design_Patterns.docx = info_main\architechture\Titanium_Analytics_NET8_Architecture_and_Design_Patterns.docx
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "charts", "charts", "{A9AC45B9-3CAA-440A-AF30-FEC4F7961326}"
+	ProjectSection(SolutionItems) = preProject
+		info_main\architechture\charts\NET8_1_architecture.png = info_main\architechture\charts\NET8_1_architecture.png
+		info_main\architechture\charts\NET8_2_functional.png = info_main\architechture\charts\NET8_2_functional.png
+		info_main\architechture\charts\NET8_3_save_flow.png = info_main\architechture\charts\NET8_3_save_flow.png
+		info_main\architechture\charts\NET8_4_dataflow.png = info_main\architechture\charts\NET8_4_dataflow.png
+		info_main\architechture\charts\NET8_5a_interface_db.png = info_main\architechture\charts\NET8_5a_interface_db.png
+		info_main\architechture\charts\NET8_5b_interface_ai.png = info_main\architechture\charts\NET8_5b_interface_ai.png
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "database", "database", "{B2A9A054-B519-41D8-A77E-2C0B485D9E96}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "sql", "sql", "{E52C9475-C0D5-494D-B346-2DB6F326140F}"
+	ProjectSection(SolutionItems) = preProject
+		database\sql\00_create_database.sql = database\sql\00_create_database.sql
+		database\sql\01_create_schemas.sql = database\sql\01_create_schemas.sql
+		database\sql\02_upgrade_history_v1_1.sql = database\sql\02_upgrade_history_v1_1.sql
+		database\sql\03_history_queries.sql = database\sql\03_history_queries.sql
+		database\sql\04_history_utility.sql = database\sql\04_history_utility.sql
+		database\sql\05_verify_history_v1_2.sql = database\sql\05_verify_history_v1_2.sql
+		database\sql\98_reset_history_data.sql = database\sql\98_reset_history_data.sql
+		database\sql\99_drop_history_full.sql = database\sql\99_drop_history_full.sql
+		database\sql\99_drop_history_objects.sql = database\sql\99_drop_history_objects.sql
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tables", "tables", "{42D67115-3E83-463F-85D9-B2D02393C86D}"
+	ProjectSection(SolutionItems) = preProject
+		database\tables\02_upgrade_history_v1_1.sql = database\tables\02_upgrade_history_v1_1.sql
+		database\tables\03_upgrade_history_v1_2.sql = database\tables\03_upgrade_history_v1_2.sql
+		database\tables\titanium_analytics_history.sql = database\tables\titanium_analytics_history.sql
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "reports", "reports", "{AB4E14A9-117F-4C2C-A9C1-2B109135F769}"
+	ProjectSection(SolutionItems) = preProject
+		database\reports\extreme_data_export.sql = database\reports\extreme_data_export.sql
+		database\reports\processing_report.sql = database\reports\processing_report.sql
+		database\reports\run_summary.sql = database\reports\run_summary.sql
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "utility", "utility", "{6E206A4A-F6BB-43CC-A61F-1DA1249A20E4}"
+	ProjectSection(SolutionItems) = preProject
+		database\sql\utility\check_deadlocks.sql = database\sql\utility\check_deadlocks.sql
+	EndProjectSection
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -93,6 +158,14 @@ Global
 		{0E1B8E50-9DCF-48CB-B4C0-3CD1B60E12E6} = {33E462F3-ADAF-4DD2-9EFF-85F6B4471ED5}
 		{F5B62EA2-8E77-4DC6-B369-8CEC975A3FE4} = {E079C8C0-E500-4550-963B-39C1B8DB7131}
 		{47908B20-8E20-4770-B4A1-8DC4EE9CD6E4} = {33E462F3-ADAF-4DD2-9EFF-85F6B4471ED5}
+		{597B475D-C68E-48F0-AD5A-63ED8BD4A0EB} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
+		{132CC313-FB92-4392-94E6-F50F35529E4A} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
+		{42A83DA6-AC9F-4B88-845B-D496E7AFF58C} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
+		{A9AC45B9-3CAA-440A-AF30-FEC4F7961326} = {42A83DA6-AC9F-4B88-845B-D496E7AFF58C}
+		{E52C9475-C0D5-494D-B346-2DB6F326140F} = {B2A9A054-B519-41D8-A77E-2C0B485D9E96}
+		{42D67115-3E83-463F-85D9-B2D02393C86D} = {B2A9A054-B519-41D8-A77E-2C0B485D9E96}
+		{AB4E14A9-117F-4C2C-A9C1-2B109135F769} = {B2A9A054-B519-41D8-A77E-2C0B485D9E96}
+		{6E206A4A-F6BB-43CC-A61F-1DA1249A20E4} = {E52C9475-C0D5-494D-B346-2DB6F326140F}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {594454A5-296B-4AE3-86F7-40B2B7D8662E}
