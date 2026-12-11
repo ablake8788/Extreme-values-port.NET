@@ -172,8 +172,13 @@ public static class HistoryReportEndpoints
                 bool whole0 = start is null && end is null;
                 skipped = whole0 ? (int)(Pj.D(run.Summary["skipped_readings"]) ?? 0) : await reader.GapCountAsync(runId, start, end);
             }
-            catch (Exception ex) { return ReadError(ex); }
-            return Json.Ok(RunReport(run, data, runId, colorIndex, skipped, start is null && end is null, settings, store));
+            catch (Exception ex) { app.Logger.LogError(ex, "Reading run {RunId} failed", runId); return ReadError(ex); }
+            try { return Json.Ok(RunReport(run, data, runId, colorIndex, skipped, start is null && end is null, settings, store)); }
+            catch (Exception ex)
+            {
+                app.Logger.LogError(ex, "History report of run {RunId} failed", runId);
+                return Json.Error($"Could not rebuild the report of run #{runId}: {ex.GetType().Name}: {ex.Message}", 500);
+            }
         });
 
         h.MapPost("/summary-chart", async (HttpRequest r, Settings settings, HistoryReader reader) =>
@@ -228,8 +233,18 @@ public static class HistoryReportEndpoints
                 }
                 return Json.Ok(outD);
             }
-            catch (Exception ex) { return ReadError(ex); }
+            catch (Exception ex) { app.Logger.LogError(ex, "History summary chart failed"); return ReadError(ex); }
         });
+
+        // the last background saves to the history database (loading a run's readings), newest last
+        // what SQL Server is doing for the history database (running / blocked requests, open transactions)
+        h.MapGet("/diagnostics", async (HistoryReader reader, HistoryWriter history) =>
+        {
+            var d = await reader.DiagnosticsAsync();
+            d["save_log"] = history.RecentLog();
+            return Json.Ok(d);
+        });
+        h.MapGet("/save-log", (HistoryWriter history) => Json.Ok(new Dictionary<string, object?> { ["log"] = history.RecentLog() }));
 
         h.MapPost("/save-report", async (HttpRequest r, Settings settings, ReportStore store, HistoryWriter history) =>
         {

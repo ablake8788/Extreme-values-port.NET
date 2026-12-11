@@ -1,5 +1,7 @@
 using System.Collections.Concurrent;
+using System.Data;
 using System.Data.Common;
+using System.Globalization;
 using Microsoft.Data.SqlClient;
 
 namespace TitaniumAnalytics.Data;
@@ -14,6 +16,75 @@ namespace TitaniumAnalytics.Data;
 public sealed class SqlServerConnectionFactory : IHistoryConnectionFactory
 {
     static readonly ConcurrentDictionary<string, string> Working = new();
+
+    static SqlServerConnectionFactory() => Sql.Bulk = BulkAsync;
+
+    /// <summary>Clustered primary keys of the tables the app bulk-loads (database\tables\titanium_analytics_history.sql).</summary>
+    static readonly Dictionary<string, string[]> ClusteredKeys = new(StringComparer.OrdinalIgnoreCase)
+    {
+        ["stg.AnalysisResult"] = ["ResultFileId", "SourceRowNumber"],
+        ["stg.RawReading"] = ["SourceFileId", "SourceRowNumber"],
+        ["ta.TimeGap"] = ["AnalysisRunId", "GapNumber"],
+    };
+
+    /// <summary>
+    /// Many rows into a staging table in one stream (SqlBulkCopy), inside the caller's transaction -
+    /// what pyodbc fast_executemany does for the Python app. INSERT ... VALUES batches were far too slow.
+    /// </summary>
+    static async Task<bool> BulkAsync(DbConnection cn, DbTransaction? tx, string table, IReadOnlyList<string> columns,
+                                      IReadOnlyList<object?[]> rows)
+    {
+        if (cn is not SqlConnection sc || (tx is not null && tx is not SqlTransaction)) return false;
+        var names = columns.Select(c => c.Trim('[', ']')).ToList();
+        // Rows go in the order of the table's clustered key, and SQL Server is told so (order hints): without that it
+        // sorts the rows first and waits for memory to do it (RESOURCE_SEMAPHORE) - on a busy or small server for minutes.
+        var keys = (ClusteredKeys.TryGetValue(table, out var k) ? k : []).Select(c => names.IndexOf(c)).ToList();
+        if (keys.Count == 0 || keys.Any(i => i < 0)) keys.Clear();
+        else rows = rows.OrderBy(r => Convert.ToInt64(r[keys[0]], CultureInfo.InvariantCulture))
+                        .ThenBy(r => keys.Count > 1 ? Convert.ToInt64(r[keys[1]], CultureInfo.InvariantCulture) : 0).ToList();
+        var dt = new DataTable();
+        for (int c = 0; c < names.Count; c++)
+        {
+            // one type per column: the values' own type when they all agree, else text
+            Type? type = null;
+            bool mixed = false;
+            foreach (var r in rows)
+            {
+                var v = r[c];
+                if (v is null || v is DBNull) continue;
+                var t = v.GetType();
+                if (type is null) type = t;
+                else if (type != t) { mixed = true; break; }
+            }
+            dt.Columns.Add(names[c], mixed || type is null ? typeof(string) : type);
+        }
+        var textCols = Enumerable.Range(0, names.Count).Where(c => dt.Columns[c].DataType == typeof(string)).ToHashSet();
+        dt.BeginLoadData();
+        foreach (var r in rows)
+        {
+            var vals = new object[names.Count];
+            for (int c = 0; c < names.Count; c++)
+            {
+                var v = r[c];
+                vals[c] = v is null ? DBNull.Value
+                    : v is double d && !double.IsFinite(d) ? DBNull.Value
+                    : textCols.Contains(c) && v is not string ? Convert.ToString(v, CultureInfo.InvariantCulture) ?? (object)DBNull.Value
+                    : v;
+            }
+            dt.Rows.Add(vals);
+        }
+        dt.EndLoadData();
+        using var bulk = new SqlBulkCopy(sc, SqlBulkCopyOptions.Default, (SqlTransaction?)tx)
+        {
+            DestinationTableName = table,
+            BulkCopyTimeout = 600,
+            BatchSize = 5000,
+        };
+        foreach (var n in names) bulk.ColumnMappings.Add(n, n);
+        foreach (int i in keys) bulk.ColumnOrderHints.Add(names[i], SortOrder.Ascending);
+        await bulk.WriteToServerAsync(dt);
+        return true;
+    }
 
     public DbConnection Create(HistorySettings settings)
     {

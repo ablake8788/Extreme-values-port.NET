@@ -80,10 +80,18 @@ public static class Sql
     /// <summary>
     /// Bulk insert as multi-row INSERT statements (SQL Server allows 2100 parameters and 1000 rows per statement).
     /// </summary>
+    /// <summary>
+    /// Bulk load for the database in use (SQL Server: SqlBulkCopy, set by SqlServerConnectionFactory).
+    /// Returns false when it cannot handle this connection; then the rows go in as INSERT ... VALUES batches.
+    /// Python does the same with pyodbc fast_executemany.
+    /// </summary>
+    public static Func<DbConnection, DbTransaction?, string, IReadOnlyList<string>, IReadOnlyList<object?[]>, Task<bool>>? Bulk { get; set; }
+
     public static async Task InsertManyAsync(DbConnection cn, DbTransaction? tx, string table, IReadOnlyList<string> columns,
                                              IReadOnlyList<object?[]> rows)
     {
         if (rows.Count == 0) return;
+        if (Bulk is { } bulk && await bulk(cn, tx, table, columns, rows)) return;
         int perRow = columns.Count;
         int batch = Math.Max(1, Math.Min(1000, 2000 / perRow));
         string head = $"INSERT INTO {table} ({string.Join(", ", columns.Select(c => c.StartsWith('[') ? c : $"[{c}]"))}) VALUES ";

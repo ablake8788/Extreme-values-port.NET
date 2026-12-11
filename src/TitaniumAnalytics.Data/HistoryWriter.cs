@@ -57,6 +57,22 @@ public sealed partial class HistoryWriter(Func<HistorySettings> settings, IHisto
     };
     static readonly CultureInfo Inv = CultureInfo.InvariantCulture;
     readonly List<Task> _background = [];
+    /// <summary>Saves load one at a time (two sensors of one file would otherwise lock the same staging tables).</summary>
+    static readonly SemaphoreSlim SaveGate = new(1, 1);
+    readonly LinkedList<string> _recent = new();
+
+    /// <summary>The last background save messages (newest last), for /api/history/save-log.</summary>
+    public IReadOnlyList<string> RecentLog() { lock (_recent) return [.. _recent]; }
+
+    void Note(string message)
+    {
+        lock (_recent)
+        {
+            _recent.AddLast($"{DateTime.Now:yyyy-MM-dd HH:mm:ss}  {message}");
+            while (_recent.Count > 50) _recent.RemoveFirst();
+        }
+        log?.Invoke(message);
+    }
 
     public bool IsEnabled { get { try { return settings().Enabled; } catch (Exception) { return false; } } }
 
@@ -358,7 +374,7 @@ public sealed partial class HistoryWriter(Func<HistorySettings> settings, IHisto
         }
         catch (Exception ex)
         {
-            log?.Invoke($"History: analysis not saved: {ex.Message}");
+            Note($"History: analysis not saved: {ex.Message}");
             return new() { ["error"] = SafeMsg(ex) };
         }
 
@@ -398,10 +414,24 @@ public sealed partial class HistoryWriter(Func<HistorySettings> settings, IHisto
 
     async Task<bool> RunJobAsync(Job job)
     {
+        await SaveGate.WaitAsync();
+        var sw = System.Diagnostics.Stopwatch.StartNew();
+        try
+        {
+            Note($"History: run {job.RunId} - loading {job.Table.Count} readings ...");
+            bool ok = await RunJobCoreAsync(job);
+            if (ok) Note($"History: run {job.RunId} saved ({job.Table.Count} readings, {sw.Elapsed.TotalSeconds:F1} s).");
+            return ok;
+        }
+        finally { SaveGate.Release(); }
+    }
+
+    async Task<bool> RunJobCoreAsync(Job job)
+    {
         string step = "connect";
         DbConnection cn;
         try { cn = connections.Create(job.Settings); await cn.OpenAsync(); }
-        catch (Exception ex) { log?.Invoke($"History: run {job.RunId} not completed ({step}): {ex.Message}"); return false; }
+        catch (Exception ex) { Note($"History: run {job.RunId} not completed ({step}): {ex.Message}"); return false; }
         await using (cn)
         {
             try
@@ -430,7 +460,7 @@ public sealed partial class HistoryWriter(Func<HistorySettings> settings, IHisto
             }
             catch (Exception ex)
             {
-                log?.Invoke($"History: run {job.RunId} not completed ({step}): {ex.Message}");
+                Note($"History: run {job.RunId} not completed ({step}): {ex.Message}");
                 try
                 {
                     await Sql.ExecAsync(cn, null, "UPDATE ta.AnalysisRun SET Status = 'Failed' WHERE AnalysisRunId = ?", job.RunId);
@@ -632,7 +662,7 @@ public sealed partial class HistoryWriter(Func<HistorySettings> settings, IHisto
         }
         catch (Exception ex)
         {
-            log?.Invoke($"History: report not saved: {ex.Message}");
+            Note($"History: report not saved: {ex.Message}");
             return new() { ["error"] = SafeMsg(ex) };
         }
     }

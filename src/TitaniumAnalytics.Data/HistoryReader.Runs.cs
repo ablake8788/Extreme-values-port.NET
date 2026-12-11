@@ -136,3 +136,44 @@ public sealed partial class HistoryReader
         return rows.Count > 0 ? (int)Num(rows[0]["N"]) : 0;
     }
 }
+
+/// <summary>What the history database is doing now: running and waiting requests, sessions with open transactions.</summary>
+public sealed partial class HistoryReader
+{
+    public async Task<Dictionary<string, object?>> DiagnosticsAsync()
+    {
+        var outD = new Dictionary<string, object?>();
+        async Task Try(string key, string sql)
+        {
+            try { outD[key] = (await QueryAsync(sql)).Select(r => r.ToDictionary(kv => kv.Key, kv => kv.Value is DateTime t ? t.ToString("yyyy-MM-dd HH:mm:ss") : kv.Value)).ToList(); }
+            catch (Exception ex) { outD[key] = "error: " + ex.Message; }
+        }
+        await Try("requests",
+            "SELECT r.session_id, r.blocking_session_id, r.status, r.command, r.wait_type, r.wait_time / 1000 AS wait_s, " +
+            "r.total_elapsed_time / 1000 AS elapsed_s, s.program_name, s.host_process_id, LEFT(t.text, 200) AS sql_text " +
+            "FROM sys.dm_exec_requests AS r JOIN sys.dm_exec_sessions AS s ON s.session_id = r.session_id " +
+            "OUTER APPLY sys.dm_exec_sql_text(r.sql_handle) AS t WHERE s.is_user_process = 1 AND r.session_id <> @@SPID");
+        await Try("sessions",
+            "SELECT s.session_id, s.status, s.program_name, s.host_process_id, s.open_transaction_count, " +
+            "s.last_request_start_time, s.last_request_end_time, DB_NAME(s.database_id) AS db, LEFT(t.text, 200) AS last_sql " +
+            "FROM sys.dm_exec_sessions AS s LEFT JOIN sys.dm_exec_connections AS c ON c.session_id = s.session_id " +
+            "OUTER APPLY sys.dm_exec_sql_text(c.most_recent_sql_handle) AS t " +
+            "WHERE s.is_user_process = 1 AND s.session_id <> @@SPID AND (s.database_id = DB_ID() OR s.open_transaction_count > 0)");
+        await Try("memory",
+            "SELECT (SELECT CAST(value_in_use AS INT) FROM sys.configurations WHERE name = 'max server memory (MB)') AS max_server_memory_mb, " +
+            "(SELECT committed_kb / 1024 FROM sys.dm_os_sys_info) AS sql_using_mb, " +
+            "(SELECT total_physical_memory_kb / 1024 FROM sys.dm_os_sys_memory) AS pc_memory_mb, " +
+            "(SELECT available_physical_memory_kb / 1024 FROM sys.dm_os_sys_memory) AS pc_free_mb, " +
+            "(SELECT COUNT(*) FROM sys.dm_exec_query_memory_grants WHERE grant_time IS NULL) AS waiting_for_memory");
+        await Try("lock_free_runs",
+            "SELECT TOP 6 ar.AnalysisRunId, ar.Status, ar.ResultRowCount FROM ta.AnalysisRun AS ar WITH (NOLOCK) ORDER BY ar.AnalysisRunId DESC");
+        await Try("runs",
+            "SELECT TOP 6 ar.AnalysisRunId, ar.Status, ar.ResultRowCount, sf.LoadStatus, LEFT(sf.LoadMessage, 200) AS LoadMessage, " +
+            "(SELECT COUNT(*) FROM ta.ResultFile AS rf WITH (NOLOCK) WHERE rf.AnalysisRunId = ar.AnalysisRunId) AS result_files " +
+            "FROM ta.AnalysisRun AS ar WITH (NOLOCK) JOIN ta.SourceFile AS sf WITH (NOLOCK) ON sf.SourceFileId = ar.SourceFileId ORDER BY ar.AnalysisRunId DESC");
+        await Try("staging",
+            "SELECT (SELECT COUNT(*) FROM stg.RawReading WITH (NOLOCK)) AS stg_raw, (SELECT COUNT(*) FROM stg.AnalysisResult WITH (NOLOCK)) AS stg_results, " +
+            "(SELECT COUNT(*) FROM ta.RawReading WITH (NOLOCK)) AS raw_readings");
+        return outD;
+    }
+}
